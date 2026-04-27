@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>ToDo List Add</title>
+  <link rel="stylesheet" type="text/css" href="style.css" />
+  <script src="./js/todo.js"></script>
+
+</head>
+
+<body>
+  <script>
+    function submitForm(e) {
+      e.preventDefault();
+
+      let listName = document.getElementById("listName").value;
+
+      var listDataString = JSON.stringify({
+        name: listName
+      });
+
+      var xmlhttp = new XMLHttpRequest();
+      xmlhttp.onreadystatechange = function () {
+        if (this.readyState === 4) {
+          if (this.status === 400) {
+            var errorMessage = JSON.parse(this.responseText).message;
+
+            document.getElementById("page-message").innerHTML =
+              "Fix errors and click Save";
+            document.getElementById("page-error-message").innerHTML = errorMessage;
+
+          } else if (this.status === 201) {
+            console.log("Post Succesful");
+            document.getElementById("page-message").innerHTML =
+              "Record Added";
+            window.location.assign("todo-list.html");
+          } else {
+            document.getElementById("page-message").innerHTML =
+              "Error:" + this.statusText;
+            // console.log(errorThrown);
+            console.log("error " + this.statusText);
+            console.log("incoming Text " + this.responseText);
+          }
+        }
+      };
+      xmlhttp.open("POST", "/todoapi/lists/", true);
+      xmlhttp.setRequestHeader("Content-type", "application/json");
+
+      
+      //set the auth header before sending
+      xmlhttp.setRequestHeader("Authorization", getAuthHeaderWithBearerToken());
+      xmlhttp.send(listDataString);
+    }
+  </script>
+
+  <h2>ToDo Add</h2>
+  <p id="debug"></p>
+  <div class="block-center">
+    <div id="auth-div">
+      
+    </div>
+
+    <p><span id="page-message">Enter List Name and click Save</span></p>
+    <p><span class="page-error-message">* required field.</span></p>
+
+    <form id="listForm" onsubmit="submitForm(event)">
+
+      List Name: <input type="text" id="listName" />
+      <span id="listNameErr" class="error">* </span>
+      <br /><br />
+
+      <input type="submit" name="submit" value="Save" />
+    </form>
+    <form action="todo-list.html" method="get">
+      <button type="submit">Cancel</button>
+    </form>
+  </div>
+</body>
+
+</html>

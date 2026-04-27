@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>ToDo List</title>
+    <link rel="stylesheet" type="text/css" href="style.css" />
+    <script src="./js/todo.js"></script>
+    <script src="./js/todo-add-user.js" ></script>
+</head>
+
+<body>
+    <h2>Add User</h2>
+    
+    <div class="block-center">
+
+        <p class="block-center">Enter fields and click Save</p>
+        <p><span id="page-error-message" class="error-head">* = required field.</span></p>
+        <br>
+        <br><label for="firstName">First Name:</label>
+        <input type="text" id="firstName" name="firstName"><span class="error-head"> *</span>
+        <br>
+        <br><label for="lastName">Last Name:</label>
+        <input type="text" id="lastName" name="lastName"><span class="error-head"> *</span>
+        <br>
+        <br><label for="username">Username:</label>
+        <input type="text" id="username" name="username"><span class="error-head"> *</span>
+        <br>
+        <br><label for="password">Password:</label>
+        <input type="text" id="password" name="password"><span class="error-head"> *</span>
+        <br><br>
+
+        <button onclick="addUser()">Save</button>
+        <button onclick="window.location.assign('todo-login.html')">Cancel</button>
+    </div>
+</body>
+
+</html>
